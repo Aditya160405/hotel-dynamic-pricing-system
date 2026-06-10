@@ -1,0 +1,57 @@
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Pytest
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log
+server.err.log
+server.out.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# JetBrains IDEs
+.idea/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Streamlit cache
+.streamlit/secrets.toml
+
+# Generated outputs
+outputs/
+results/
+predictions/
+
+# Model files (if very large)
+*.pkl
+*.joblib
+*.h5
+
+# Environment variables
+.env
+
+# Temporary files
+temp/
+tmp/
+
+data/

@@ -1,0 +1,2 @@
+"""Hotel revenue intelligence package."""
+

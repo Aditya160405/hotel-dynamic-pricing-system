@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hotel-revenue-intelligence"
+version = "0.1.0"
+description = "Occupancy forecasting and dynamic pricing engine for hotel revenue management."
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.115.6",
+  "uvicorn==0.34.0",
+  "pandas==2.2.3",
+  "scikit-learn==1.6.0",
+  "pydantic==2.10.4",
+  "joblib==1.4.2",
+  "kagglehub==0.3.6",
+  "httpx==0.28.1",
+  "streamlit==1.41.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

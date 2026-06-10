@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hotel Revenue Intelligence</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Revenue Intelligence</p>
+        <h1>Hotel Occupancy Prediction</h1>
+      </div>
+      <div class="status-pill" id="apiStatus">
+        <span class="status-dot"></span>
+        Checking API
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="control-panel" aria-label="Forecast inputs">
+        <div class="panel-heading">
+          <h2>Forecast Inputs</h2>
+          <button class="icon-button" id="resetButton" type="button" title="Reset form" aria-label="Reset form">
+            ↺
+          </button>
+        </div>
+
+        <form id="forecastForm" class="forecast-form">
+          <label>
+            Hotel
+            <select name="hotel_id">
+              <option value="City Hotel">City Hotel</option>
+              <option value="Resort Hotel">Resort Hotel</option>
+            </select>
+          </label>
+
+          <label>
+            Room Type
+            <select name="room_type">
+              <option value="A">A</option>
+              <option value="D">D</option>
+              <option value="E">E</option>
+              <option value="F">F</option>
+              <option value="G">G</option>
+            </select>
+          </label>
+
+          <label>
+            Stay Date
+            <input name="stay_date" type="date" value="2026-07-15" required />
+          </label>
+
+          <label>
+            Days Until Arrival
+            <input name="days_until_arrival" type="number" min="0" value="34" required />
+          </label>
+
+          <label>
+            Current Bookings
+            <input name="current_bookings" type="number" min="0" value="68" required />
+          </label>
+
+          <label>
+            Room Capacity
+            <input name="room_capacity" type="number" min="1" value="100" required />
+          </label>
+
+          <label>
+            Base Rate
+            <input name="base_rate" type="number" min="1" step="0.01" value="140" required />
+          </label>
+
+          <label>
+            Competitor Rate
+            <input name="competitor_rate" type="number" min="1" step="0.01" value="155" />
+          </label>
+
+          <label class="wide-label">
+            Event Demand
+            <input name="event_score" type="range" min="0" max="1" step="0.05" value="0.4" />
+            <span id="eventValue">0.40</span>
+          </label>
+
+          <button class="primary-action" type="submit">Generate Forecast</button>
+        </form>
+      </section>
+
+      <section class="results-panel" aria-label="Forecast results">
+        <div class="metric-grid">
+          <article class="metric-card">
+            <span>Predicted Occupancy</span>
+            <strong id="occupancyValue">--</strong>
+            <div class="meter" aria-hidden="true">
+              <div id="occupancyBar"></div>
+            </div>
+          </article>
+
+          <article class="metric-card">
+            <span>Recommended Rate</span>
+            <strong id="rateValue">--</strong>
+            <p id="rateDelta">Awaiting forecast</p>
+          </article>
+
+          <article class="metric-card">
+            <span>Demand Signal</span>
+            <strong id="demandValue">--</strong>
+            <p id="reasonValue">Submit the form to generate a recommendation.</p>
+          </article>
+        </div>
+
+        <div class="chart-panel">
+          <div class="panel-heading">
+            <h2>Rate Strategy</h2>
+            <span id="modelBadge">Trained model</span>
+          </div>
+          <div class="strategy-bars">
+            <div>
+              <span>Base</span>
+              <div class="bar-track"><div id="baseBar" class="bar-fill base"></div></div>
+              <strong id="baseRateLabel">$140</strong>
+            </div>
+            <div>
+              <span>Competitor</span>
+              <div class="bar-track"><div id="competitorBar" class="bar-fill competitor"></div></div>
+              <strong id="competitorRateLabel">$155</strong>
+            </div>
+            <div>
+              <span>Recommended</span>
+              <div class="bar-track"><div id="recommendedBar" class="bar-fill recommended"></div></div>
+              <strong id="recommendedRateLabel">--</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-panel">
+          <div class="panel-heading">
+            <h2>Recent Forecasts</h2>
+            <button class="text-button" id="clearHistory" type="button">Clear</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Hotel</th>
+                <th>Room</th>
+                <th>Date</th>
+                <th>Occupancy</th>
+                <th>Rate</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody">
+              <tr>
+                <td colspan="5">No forecasts yet</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
+
